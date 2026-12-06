@@ -37,7 +37,12 @@ licensed per person, so it is not committed. Everyone imports their own copy.
 
 The scene belongs to the sample, so add these yourself (a prefab will replace this step):
 
-1. Create an empty object and add `GestureBus`.
+1. Create an empty object **at the scene root** and add `GestureBus`. Keep it outside
+   `TeleportAnchors`: the sample disables that group at startup, which also disables
+   keyboard input and the service connection on any children. If you already placed
+   `GestureBus` there, exit Play Mode, close Unity, and run `python scripts/fix_escape_room.py`
+   from the repo root to move it to the scene root. The script also disables Dynamic
+   Batching in both URP assets and fixes the sample's obsolete editor API.
 2. Create a cube as a child of **XR Origin (VR) > Camera Offset > Main Camera**, at position
    (0, 0, 2) and scale 0.3. Add `FreezeTarget`.
 3. Create a **UI > Text - TextMeshPro** object and add `GestureHUD`.
