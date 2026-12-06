@@ -59,3 +59,9 @@ htmlcov/
 /unity/*.suo
 /unity/*.userprefs
 /unity/sysinfo.txt
+
+# Only project-owned Unity assets are committed. The Escape Room sample is licensed per
+# person and scatters files across Assets/, so each teammate imports it (unity/README.md).
+/unity/Assets/*
+!/unity/Assets/GestureForge/
+!/unity/Assets/GestureForge.meta
